@@ -1,9 +1,12 @@
+
 const skillGroups = [
   {
+    icon: '🔤',
     title: 'Programming Languages',
     chips: ['Java', 'Kotlin', 'Swift', 'Dart'],
   },
   {
+    icon: '🤖',
     title: 'Android',
     chips: [
       'XML Layouts (ConstraintLayout)', 'Jetpack Compose', 'ViewModel', 'LiveData',
@@ -15,6 +18,7 @@ const skillGroups = [
     ],
   },
   {
+    icon: '🍎',
     title: 'iOS',
     chips: [
       'UIKit (Auto Layout)', 'Storyboard', 'XIB', 'SwiftUI', 'SwiftUI Property Wrappers',
@@ -25,6 +29,7 @@ const skillGroups = [
     ],
   },
   {
+    icon: '🐦',
     title: 'Flutter',
     chips: [
       'Material Widgets', 'Cupertino Widgets', 'GoRouter', 'CachedNetworkImage',
@@ -35,6 +40,7 @@ const skillGroups = [
     ],
   },
   {
+    icon: '🏗',
     title: 'Architecture & Engineering Practices',
     chips: [
       'MVVM', 'MVI', 'Clean Architecture', 'Modularization (Multi-Module)',
@@ -43,6 +49,7 @@ const skillGroups = [
     ],
   },
   {
+    icon: '🔌',
     title: 'APIs & Services',
     chips: [
       'REST APIs', 'GraphQL', 'Firebase Authentication', 'Firestore',
@@ -52,10 +59,12 @@ const skillGroups = [
     ],
   },
   {
+    icon: '⚡',
     title: 'Real-time Communication',
     chips: ['WebSockets', 'Socket.IO', 'MQTT'],
   },
   {
+    icon: '💳',
     title: 'Payments',
     chips: [
       'Stripe', 'Razorpay', 'Google Play Billing',
@@ -63,10 +72,12 @@ const skillGroups = [
     ],
   },
   {
+    icon: '🧪',
     title: 'Testing',
     chips: ['JUnit', 'Robolectric', 'XCTest', 'Flutter Test', 'Espresso', 'XCUITest', 'Mockito', 'MockK'],
   },
   {
+    icon: '🔁',
     title: 'Version Control & CI/CD',
     chips: ['Git', 'GitHub', 'Fastlane', 'GitHub Actions'],
   },
@@ -81,10 +92,15 @@ export default function Skills() {
       <div className="skills-grid">
         {skillGroups.map((group, i) => (
           <div className="skill-group fade-up" key={i}>
-            <div className="skill-group-title">{group.title}</div>
+            <div className="skill-group-header">
+              <span className="skill-group-icon">{group.icon}</span>
+              <div className="skill-group-title">{group.title}</div>
+            </div>
             <div className="skill-chips">
               {group.chips.map((chip, j) => (
-                <span className="skill-chip" key={j}>{chip}</span>
+                <span className="skill-chip" key={j}>
+                  {chip}
+                </span>
               ))}
             </div>
           </div>

@@ -1,25 +1,74 @@
+import { useState, useEffect } from 'react'
 import heroImg from '../assets/hero.jpg'
 
+const ROLES = [
+  'Senior Mobile App Developer',
+  'Native Android Developer',
+  'Native iOS Developer',
+  'Flutter Developer',
+  'Mobile Team Lead',
+]
+
 export default function Hero() {
+  const [roleIdx, setRoleIdx] = useState(0)
+  const [fading, setFading] = useState(false)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFading(true)
+      setTimeout(() => {
+        setRoleIdx(i => (i + 1) % ROLES.length)
+        setFading(false)
+      }, 320)
+    }, 2800)
+    return () => clearInterval(interval)
+  }, [])
+
   return (
     <section id="hero">
-      <div className="hero-glow"></div>
-      <div className="hero-glow2"></div>
+      <div className="hero-mesh" />
+      <div className="hero-glow" />
+      <div className="hero-glow2" />
       <div>
-        <h1 className="hero-name">Rohit Yadav</h1>
-        <p className="hero-role">Senior Mobile Application Developer</p>
-        <p className="hero-years">6+ Years of Experience</p>
-        <p className="hero-desc">
-          Senior Mobile Application Developer with 6+ years of experience building scalable, production-grade
-          Native Android, Native iOS, and Flutter applications, delivering high-impact consumer and enterprise
-          solutions across Ed-Tech, Transportation, NGO, IoT, B2B, E-Commerce, and Lifestyle domains on Google
-          Play and App Store. Specialized in mobile architecture, real-time communication, offline-first systems,
-          and cross-platform development, with a proven track record of leading mobile teams, driving key technical
-          decisions, and shipping robust apps across the full SDLC in Agile environments.
+        <div className="hero-badge hero-enter hero-enter-1">
+          <span className="badge-dot" />
+          Available for Work
+        </div>
+        <h1 className="hero-name hero-enter hero-enter-2">Rohit Yadav</h1>
+        <div className="hero-role-wrap hero-enter hero-enter-3">
+          <span className={`hero-role-text${fading ? ' fading' : ''}`}>
+            {ROLES[roleIdx]}
+          </span>
+          <span className="typewriter-cursor" />
+        </div>
+        <p className="hero-years hero-enter hero-enter-4">6+ Years of Experience</p>
+        <p className="hero-desc hero-enter hero-enter-5">
+          Senior Mobile Application Developer with 6+ years of experience building scalable,
+          production-grade Native Android, Native iOS, and Flutter applications, delivering
+          high-impact consumer and enterprise solutions across Ed-Tech, Transportation, NGO,
+          IoT, B2B, E-Commerce, and Lifestyle domains on Google Play and App Store. Specialized
+          in mobile architecture, real-time communication, offline-first systems, and
+          cross-platform development, with a proven track record of leading mobile teams,
+          driving key technical decisions, and shipping robust apps across the full SDLC in
+          Agile environments.
         </p>
-        <div className="hero-buttons">
+        <div className="hero-buttons hero-enter hero-enter-6" style={{ marginTop: '32px' }}>
           <a href="#projects" className="btn-primary">View My Projects →</a>
           <a href="#contact" className="btn-secondary">Get In Touch</a>
+        </div>
+        <div className="hero-stats hero-enter hero-enter-6">
+          <div className="hero-stat">
+            <div className="hero-stat-num">6+</div>
+            <div className="hero-stat-label">Years Experience</div>
+          </div>
+          <div className="hero-stat">
+            <div className="hero-stat-num">500K+</div>
+            <div className="hero-stat-label">App Downloads</div>
+          </div>
+          <div className="hero-stat">
+            <div className="hero-stat-num">4</div>
+            <div className="hero-stat-label">Apps on Stores</div>
+          </div>
         </div>
       </div>
       <div className="hero-visual">
