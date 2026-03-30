@@ -31,8 +31,7 @@ export default function Footer() {
   return (
     <footer>
       <div className="footer-left">
-        <div className="footer-logo">RY.</div>
-        <div className="footer-copy">© 2026 Rohit Yadav · Senior Mobile Application Developer · Indore, India</div>
+<div className="footer-copy">© 2026 Rohit Yadav · Senior Mobile Application Developer · Indore, India</div>
       </div>
       <div className="footer-right">
         <div className="footer-social">

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import heroImg from '../assets/hero.jpg'
 
 const ROLES = [
@@ -9,20 +9,49 @@ const ROLES = [
   'Mobile Team Lead',
 ]
 
+const TYPE_SPEED = 70
+const DELETE_SPEED = 40
+const PAUSE_AFTER_TYPE = 1600
+const PAUSE_AFTER_DELETE = 400
+
 export default function Hero() {
+  const [displayed, setDisplayed] = useState('')
   const [roleIdx, setRoleIdx] = useState(0)
-  const [fading, setFading] = useState(false)
+  const [phase, setPhase] = useState('typing') // 'typing' | 'pausing' | 'deleting' | 'waiting'
+  const charIdx = useRef(0)
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setFading(true)
-      setTimeout(() => {
-        setRoleIdx(i => (i + 1) % ROLES.length)
-        setFading(false)
-      }, 320)
-    }, 2800)
-    return () => clearInterval(interval)
-  }, [])
+    const target = ROLES[roleIdx]
+
+    if (phase === 'typing') {
+      if (charIdx.current < target.length) {
+        const t = setTimeout(() => {
+          charIdx.current += 1
+          setDisplayed(target.slice(0, charIdx.current))
+        }, TYPE_SPEED)
+        return () => clearTimeout(t)
+      } else {
+        const t = setTimeout(() => setPhase('deleting'), PAUSE_AFTER_TYPE)
+        return () => clearTimeout(t)
+      }
+    }
+
+    if (phase === 'deleting') {
+      if (charIdx.current > 0) {
+        const t = setTimeout(() => {
+          charIdx.current -= 1
+          setDisplayed(target.slice(0, charIdx.current))
+        }, DELETE_SPEED)
+        return () => clearTimeout(t)
+      } else {
+        const t = setTimeout(() => {
+          setRoleIdx(i => (i + 1) % ROLES.length)
+          setPhase('typing')
+        }, PAUSE_AFTER_DELETE)
+        return () => clearTimeout(t)
+      }
+    }
+  }, [phase, displayed, roleIdx])
 
   return (
     <section id="hero">
@@ -30,15 +59,13 @@ export default function Hero() {
       <div className="hero-glow" />
       <div className="hero-glow2" />
       <div>
-        <div className="hero-badge hero-enter hero-enter-1">
+        {/* <div className="hero-badge hero-enter hero-enter-1">
           <span className="badge-dot" />
           Available for Work
-        </div>
+        </div> */}
         <h1 className="hero-name hero-enter hero-enter-2">Rohit Yadav</h1>
         <div className="hero-role-wrap hero-enter hero-enter-3">
-          <span className={`hero-role-text${fading ? ' fading' : ''}`}>
-            {ROLES[roleIdx]}
-          </span>
+          <span className="hero-role-text">{displayed}</span>
           <span className="typewriter-cursor" />
         </div>
         <p className="hero-years hero-enter hero-enter-4">6+ Years of Experience</p>
@@ -53,10 +80,10 @@ export default function Hero() {
           Agile environments.
         </p>
         <div className="hero-buttons hero-enter hero-enter-6" style={{ marginTop: '32px' }}>
-          <a href="#projects" className="btn-primary">View My Projects →</a>
+          <a href="#projects" className="btn-primary">View My Projects</a>
           <a href="#contact" className="btn-secondary">Get In Touch</a>
         </div>
-        <div className="hero-stats hero-enter hero-enter-6">
+        {/* <div className="hero-stats hero-enter hero-enter-6">
           <div className="hero-stat">
             <div className="hero-stat-num">6+</div>
             <div className="hero-stat-label">Years Experience</div>
@@ -69,7 +96,7 @@ export default function Hero() {
             <div className="hero-stat-num">4</div>
             <div className="hero-stat-label">Apps on Stores</div>
           </div>
-        </div>
+        </div> */}
       </div>
       <div className="hero-visual">
         <img src={heroImg} alt="Android and iOS Development" />

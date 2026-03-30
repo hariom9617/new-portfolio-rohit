@@ -1,12 +1,12 @@
 
 const skillGroups = [
   {
-    icon: '🔤',
+    icon: '',
     title: 'Programming Languages',
     chips: ['Java', 'Kotlin', 'Swift', 'Dart'],
   },
   {
-    icon: '🤖',
+    icon: '',
     title: 'Android',
     chips: [
       'XML Layouts (ConstraintLayout)', 'Jetpack Compose', 'ViewModel', 'LiveData',
@@ -18,7 +18,7 @@ const skillGroups = [
     ],
   },
   {
-    icon: '🍎',
+    icon: '',
     title: 'iOS',
     chips: [
       'UIKit (Auto Layout)', 'Storyboard', 'XIB', 'SwiftUI', 'SwiftUI Property Wrappers',
@@ -29,7 +29,7 @@ const skillGroups = [
     ],
   },
   {
-    icon: '🐦',
+    icon: '',
     title: 'Flutter',
     chips: [
       'Material Widgets', 'Cupertino Widgets', 'GoRouter', 'CachedNetworkImage',
@@ -40,7 +40,7 @@ const skillGroups = [
     ],
   },
   {
-    icon: '🏗',
+    icon: '',
     title: 'Architecture & Engineering Practices',
     chips: [
       'MVVM', 'MVI', 'Clean Architecture', 'Modularization (Multi-Module)',
@@ -49,7 +49,7 @@ const skillGroups = [
     ],
   },
   {
-    icon: '🔌',
+    icon: '',
     title: 'APIs & Services',
     chips: [
       'REST APIs', 'GraphQL', 'Firebase Authentication', 'Firestore',
@@ -59,12 +59,12 @@ const skillGroups = [
     ],
   },
   {
-    icon: '⚡',
+    icon: '',
     title: 'Real-time Communication',
     chips: ['WebSockets', 'Socket.IO', 'MQTT'],
   },
   {
-    icon: '💳',
+    icon: '',
     title: 'Payments',
     chips: [
       'Stripe', 'Razorpay', 'Google Play Billing',
@@ -72,12 +72,12 @@ const skillGroups = [
     ],
   },
   {
-    icon: '🧪',
+    icon: '',
     title: 'Testing',
     chips: ['JUnit', 'Robolectric', 'XCTest', 'Flutter Test', 'Espresso', 'XCUITest', 'Mockito', 'MockK'],
   },
   {
-    icon: '🔁',
+    icon: '',
     title: 'Version Control & CI/CD',
     chips: ['Git', 'GitHub', 'Fastlane', 'GitHub Actions'],
   },
