@@ -15,6 +15,27 @@ export default function CaseStudy() {
             </div>
             <span className="case-tag">Transportation</span>
           </div>
+
+          {/* Key metric callouts */}
+          <div className="case-metrics-row">
+            <div className="case-metric-box">
+              <div className="case-metric-val">80%</div>
+              <div className="case-metric-label">Faster Deploys</div>
+            </div>
+            <div className="case-metric-box">
+              <div className="case-metric-val">30%</div>
+              <div className="case-metric-label">Faster Features</div>
+            </div>
+            <div className="case-metric-box">
+              <div className="case-metric-val">35%</div>
+              <div className="case-metric-label">Fewer Bugs</div>
+            </div>
+            <div className="case-metric-box">
+              <div className="case-metric-val">0</div>
+              <div className="case-metric-label">Prod Incidents</div>
+            </div>
+          </div>
+
           <div className="case-grid">
             <div>
               <div className="case-section-title">The Problem</div>
@@ -60,6 +81,23 @@ export default function CaseStudy() {
             </div>
             <span className="case-tag">NGO · Offline-First</span>
           </div>
+
+          {/* Key metric callouts */}
+          <div className="case-metrics-row">
+            <div className="case-metric-box">
+              <div className="case-metric-val">125+</div>
+              <div className="case-metric-label">APIs Integrated</div>
+            </div>
+            <div className="case-metric-box">
+              <div className="case-metric-val">12</div>
+              <div className="case-metric-label">RBAC Roles</div>
+            </div>
+            <div className="case-metric-box">
+              <div className="case-metric-val">100%</div>
+              <div className="case-metric-label">Data Reliability</div>
+            </div>
+          </div>
+
           <div className="case-grid">
             <div>
               <div className="case-section-title">The Problem</div>

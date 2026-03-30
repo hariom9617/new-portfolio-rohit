@@ -1,17 +1,22 @@
-const GPLAY = (
-  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 512 512">
-    <path fill="#4CAF50" d="M48 59l265 197L48 453a28 28 0 01-8-20V79a28 28 0 018-20z"/>
-    <path fill="#F44336" d="M392 222l-79 58L48 83l7-5 293 165 44-21z"/>
-    <path fill="#FFC107" d="M464 256c0 18-10 34-26 43l-46 27-86-70 86-70 46 27c16 9 26 25 26 43z"/>
-    <path fill="#2196F3" d="M313 280L48 453l7 5 293-165 44 21-79-58-10 24z"/>
-  </svg>
-)
+import gplayIcon from '../assets/google-play-store-icon (1).svg'
+import appleIcon from '../assets/apple-black-logo-svgrepo-com.svg'
 
-const APPLE = (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewBox="0 0 814 1000">
-    <path fill="#fff" d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-37.3-146.6-99.5C168.3 740.6 106 637.4 106 534.1 106 337.8 233.9 228 354.2 228c61.6 0 113 40.8 150.8 40.8 36.3 0 94.9-43.2 165.9-43.2 26.2 0 96.7 2.6 148.1 39.3zm-20.2-220.3c31.4-37.6 53.2-90 53.2-142.4 0-7.7-.6-15.5-1.9-22.6-50.7 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 84.9-55.1 139 0 8.3 1.3 16.6 1.9 19.2 3.2.6 8.3 1.3 13.6 1.3 45.4 0 102.5-30.4 135.4-70.3z"/>
-  </svg>
-)
+const GPLAY = <img src={gplayIcon} alt="Google Play" style={{ width: '20px', height: '20px' }} />
+const APPLE = <img src={appleIcon} alt="App Store" style={{ width: '20px', height: '20px', filter: 'invert(1)' }} />
+
+function Stars({ rating }) {
+  const full = Math.floor(rating)
+  return (
+    <div className="star-row">
+      <span className="stars">
+        {[1, 2, 3, 4, 5].map(i => (
+          <span key={i} className={`star${i <= full ? ' filled' : ''}`}>★</span>
+        ))}
+      </span>
+      <span className="star-val">{rating}</span>
+    </div>
+  )
+}
 
 function StoreBtn({ type, label, name }) {
   return (
@@ -25,6 +30,16 @@ function StoreBtn({ type, label, name }) {
   )
 }
 
+// Unique top-border accent per domain
+const ACCENTS = {
+  edtech:      'linear-gradient(90deg,#10b981,#34d399)',
+  transport:   'linear-gradient(90deg,#6c63ff,#22d3ee)',
+  ngo:         'linear-gradient(90deg,#22d3ee,#0ea5e9)',
+  iot:         'linear-gradient(90deg,#fbbf24,#f97316)',
+  b2b:         'linear-gradient(90deg,#ef4444,#f97316)',
+  lifestyle:   'linear-gradient(90deg,#a855f7,#ec4899)',
+}
+
 export default function Projects() {
   return (
     <section id="projects">
@@ -34,17 +49,18 @@ export default function Projects() {
       <div className="projects-grid">
 
         {/* All Rounder BSS */}
-        <div className="project-card fade-up">
-          <div className="project-icon" style={{ background: 'rgba(61,220,132,.08)' }}>📚</div>
+        <div className="project-card fade-up" style={{ borderColor: 'rgba(16,185,129,.15)' }}>
+          <div className="project-card-accent" style={{ '--accent': ACCENTS.edtech, position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: ACCENTS.edtech }} />
+          {/* <div className="project-icon" style={{ background: 'rgba(16,185,129,.1)' }}>📚</div> */}
           <div className="project-platforms">
             <span className="platform-chip chip-android">Android</span>
           </div>
           <div className="project-domain">Ed-Tech</div>
           <div className="project-name">All Rounder BSS</div>
           <p className="project-desc">Complete exam prep platform for JNVST, AISSEE, RMS &amp; CHS with NCERT Class 6–12 coverage, mock tests, video lectures, e-books and All India Weekly Test Series.</p>
+          <Stars rating={4.6} />
           <div className="project-metrics">
             <span className="metric">500K+ Downloads</span>
-            <span className="metric">4.6★ Rating</span>
             <span className="metric">7,580+ Reviews</span>
           </div>
           <div className="store-section">
@@ -55,8 +71,9 @@ export default function Projects() {
         </div>
 
         {/* Care•e•On */}
-        <div className="project-card fade-up">
-          <div className="project-icon" style={{ background: 'rgba(108,99,255,.1)' }}>🚗</div>
+        <div className="project-card fade-up" style={{ borderColor: 'rgba(108,99,255,.15)' }}>
+          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: ACCENTS.transport }} />
+          {/* <div className="project-icon" style={{ background: 'rgba(108,99,255,.1)' }}>🚗</div> */}
           <div className="project-platforms">
             <span className="platform-chip chip-android">Android</span>
             <span className="platform-chip chip-ios">iOS</span>
@@ -70,22 +87,23 @@ export default function Projects() {
             <span className="metric">Zero Data Loss</span>
           </div>
           <div className="store-section">
-            <div className="store-app-label">🧑 Rider App</div>
+            <div className="store-app-label">Rider App</div>
             <div className="store-row">
               <StoreBtn type="gplay" label="Get it on" name="Google Play" />
-              <StoreBtn type="apple" label="Download on" name="App Store" />
+              <StoreBtn type="apple" label="Download on the" name="App Store" />
             </div>
-            <div className="store-app-label" style={{ marginTop: '10px' }}>🚙 Driver App</div>
+            <div className="store-app-label" style={{ marginTop: '10px' }}>Driver App</div>
             <div className="store-row">
               <StoreBtn type="gplay" label="Get it on" name="Google Play" />
-              <StoreBtn type="apple" label="Download on" name="App Store" />
+              <StoreBtn type="apple" label="Download on the" name="App Store" />
             </div>
           </div>
         </div>
 
         {/* International Care Ministries */}
-        <div className="project-card fade-up">
-          <div className="project-icon" style={{ background: 'rgba(34,211,238,.08)' }}>🌍</div>
+        <div className="project-card fade-up" style={{ borderColor: 'rgba(34,211,238,.12)' }}>
+          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: ACCENTS.ngo }} />
+          {/* <div className="project-icon" style={{ background: 'rgba(34,211,238,.08)' }}>🌍</div> */}
           <div className="project-platforms">
             <span className="platform-chip chip-android">Android</span>
           </div>
@@ -105,8 +123,9 @@ export default function Projects() {
         </div>
 
         {/* Smart Home App */}
-        <div className="project-card fade-up">
-          <div className="project-icon" style={{ background: 'rgba(251,191,36,.08)' }}>🏠</div>
+        <div className="project-card fade-up" style={{ borderColor: 'rgba(251,191,36,.12)' }}>
+          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: ACCENTS.iot }} />
+          {/* <div className="project-icon" style={{ background: 'rgba(251,191,36,.08)' }}>🏠</div> */}
           <div className="project-platforms">
             <span className="platform-chip chip-iot">IoT</span>
             <span className="platform-chip chip-android">Android</span>
@@ -126,17 +145,18 @@ export default function Projects() {
         </div>
 
         {/* RAB */}
-        <div className="project-card fade-up">
-          <div className="project-icon" style={{ background: 'rgba(239,68,68,.08)' }}>🔩</div>
+        <div className="project-card fade-up" style={{ borderColor: 'rgba(239,68,68,.12)' }}>
+          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: ACCENTS.b2b }} />
+          {/* <div className="project-icon" style={{ background: 'rgba(239,68,68,.08)' }}>🔩</div> */}
           <div className="project-platforms">
             <span className="platform-chip chip-android">Android</span>
           </div>
           <div className="project-domain">B2B · E-Commerce</div>
           <div className="project-name">RAB — Hardware Catalogue</div>
           <p className="project-desc">Digital product catalogue for hardware dealers with AR 3D product visualization, bulk ordering, and server-driven dynamic forms — eliminating app releases for form changes.</p>
+          <Stars rating={4.5} />
           <div className="project-metrics">
             <span className="metric">1,000+ Downloads</span>
-            <span className="metric">4.5★ Rating</span>
             <span className="metric">25–30% Fewer Returns</span>
           </div>
           <div className="store-section">
@@ -147,8 +167,9 @@ export default function Projects() {
         </div>
 
         {/* LiebesKlee */}
-        <div className="project-card fade-up">
-          <div className="project-icon" style={{ background: 'rgba(168,85,247,.08)' }}>⭐</div>
+        <div className="project-card fade-up" style={{ borderColor: 'rgba(168,85,247,.12)' }}>
+          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: ACCENTS.lifestyle }} />
+          {/* <div className="project-icon" style={{ background: 'rgba(168,85,247,.08)' }}>⭐</div> */}
           <div className="project-platforms">
             <span className="platform-chip chip-android">Android</span>
             <span className="platform-chip chip-ios">iOS</span>
@@ -163,7 +184,7 @@ export default function Projects() {
           <div className="store-section">
             <div className="store-row">
               <StoreBtn type="gplay" label="Get it on" name="Google Play" />
-              <StoreBtn type="apple" label="Download on" name="App Store" />
+              <StoreBtn type="apple" label="Download on the" name="App Store" />
             </div>
           </div>
         </div>
