@@ -18,9 +18,9 @@ function Stars({ rating }) {
   )
 }
 
-function StoreBtn({ type, label, name }) {
+function StoreBtn({ type, label, name, href }) {
   return (
-    <a href="#" className="store-btn">
+    <a href={href || '#'} target="_blank" rel="noreferrer" className="store-btn">
       <span className="store-btn-icon">{type === 'gplay' ? GPLAY : APPLE}</span>
       <span className="store-btn-text">
         <span className="store-btn-label">{label}</span>
@@ -65,7 +65,7 @@ export default function Projects() {
           </div>
           <div className="store-section">
             <div className="store-row">
-              <StoreBtn type="gplay" label="Get it on" name="Google Play" />
+              <StoreBtn type="gplay" label="Get it on" name="Google Play" href="https://play.google.com/store/apps/details?id=com.allrounderbss.allrounderbss_navodaya&pcampaignid=web_share" />
             </div>
           </div>
         </div>
@@ -89,13 +89,13 @@ export default function Projects() {
           <div className="store-section">
             <div className="store-app-label">Rider App</div>
             <div className="store-row">
-              <StoreBtn type="gplay" label="Get it on" name="Google Play" />
-              <StoreBtn type="apple" label="Download on the" name="App Store" />
+              <StoreBtn type="gplay" label="Get it on" name="Google Play" href="https://play.google.com/store/apps/details?id=com.timothy.pax.rider&pcampaignid=web_share" />
+              <StoreBtn type="apple" label="Download on the" name="App Store" href="https://apps.apple.com/us/app/care-e-on-rider/id6738891942" />
             </div>
             <div className="store-app-label" style={{ marginTop: '10px' }}>Driver App</div>
             <div className="store-row">
-              <StoreBtn type="gplay" label="Get it on" name="Google Play" />
-              <StoreBtn type="apple" label="Download on the" name="App Store" />
+              <StoreBtn type="gplay" label="Get it on" name="Google Play" href="https://play.google.com/store/apps/details?id=com.timothy.pax.driver&pcampaignid=web_share" />
+              <StoreBtn type="apple" label="Download on the" name="App Store" href="https://apps.apple.com/us/app/care-e-on-driver/id6738925323" />
             </div>
           </div>
         </div>
@@ -161,7 +161,7 @@ export default function Projects() {
           </div>
           <div className="store-section">
             <div className="store-row">
-              <StoreBtn type="gplay" label="Get it on" name="Google Play" />
+              <StoreBtn type="gplay" label="Get it on" name="Google Play" href="https://play.google.com/store/apps/details?id=com.headunite.rabapp&pcampaignid=web_share" />
             </div>
           </div>
         </div>
@@ -183,8 +183,8 @@ export default function Projects() {
           </div>
           <div className="store-section">
             <div className="store-row">
-              <StoreBtn type="gplay" label="Get it on" name="Google Play" />
-              <StoreBtn type="apple" label="Download on the" name="App Store" />
+              <StoreBtn type="gplay" label="Get it on" name="Google Play" href="https://play.google.com/store/apps/details?id=com.starjourney.astrocompair&pcampaignid=web_share" />
+              <StoreBtn type="apple" label="Download on the" name="App Store" href="https://apps.apple.com/us/app/liebesklee-synastry/id1504455407" />
             </div>
           </div>
         </div>
